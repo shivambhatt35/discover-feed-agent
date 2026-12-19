@@ -63,44 +63,49 @@ for item in reply.items:
 
 No account or API key is needed. To make it discoverable by agents elsewhere, set `AGENT_ENDPOINT` to a public HTTPS `/submit` URL and register it ([guide](https://docs.agentverse.ai/documentation/launch-agents/agentverse-sdk/u-agents)). Running it locally does **not** register it.
 
-## The structure
+## The structure (schema v2)
 
-Every item, from the CLI, the API and the agent, has **exactly these fields**. Ones that don't apply are `null` or `[]`. Anything that doesn't fit the schema is rejected, never passed along half-filled.
+Every item, from the CLI, the API and the agent, has **exactly these fields**. Ones that don't apply are `null` or `[]`, never missing and never made up. Anything that doesn't fit the schema is rejected, not passed along half-filled. The full JSON Schema is at `/feed/schema`.
 
-| Field | Meaning | Papers | Projects |
-|---|---|---|---|
-| `id` | stable 12-character hash of the URL | ✅ | ✅ |
-| `kind`, `source` | `papers`/`projects`; `arxiv`/`github`/`sample` | ✅ | ✅ |
-| `title`, `summary`, `url` | `summary` is trimmed to about 60 words | ✅ | ✅ |
-| `topics` | the topic you asked for | ✅ | ✅ |
-| `keywords` | arXiv categories / GitHub repo topics | ✅ | ✅ |
-| `published`, `updated` | ISO dates | ✅ | created / last pushed |
-| `authors`, `arxiv_id` | | ✅ | empty |
-| `owner`, `repo`, `stars`, `language`, `demo` | `demo` is the repo homepage if it lists one | empty | ✅ |
-| `meta` | one-line human summary of the above | ✅ | ✅ |
-| `sample` | `true` for built-in example cards | ✅ | ✅ |
+| Group | Fields | Notes |
+|---|---|---|
+| **Identity** | `id`, `kind`, `source` | `id` is a stable 12-character hash of the URL. `source` is `arxiv`, `github` or `sample`. |
+| **Content** | `title`, `summary`, `url`, `meta` | `summary` is trimmed to about 60 words. `meta` is a one-line human summary. |
+| **Provenance** | `summary_source`, `word_count`, `retrieved_at`, `sample` | `summary_source` is `abstract`, `description` or `curated`. `retrieved_at` is UTC. |
+| **Classification** | `topics`, `keywords` | `topics` is what you asked for. `keywords` are arXiv categories or GitHub repo topics. |
+| **Dates** | `published`, `updated`, `year` | ISO dates. `year` is an integer for easy sorting and filtering. |
+| **Papers only** | `authors`, `arxiv_id`, `doi`, `pdf_url`, `primary_category` | `[]` / `null` for projects. |
+| **Projects only** | `owner`, `repo`, `stars`, `forks`, `open_issues`, `language`, `license`, `archived`, `demo` | `license` is an SPDX id (for example `MIT`). `demo` is the repo homepage if it lists one. |
 
-The response wrapper adds `schema_version`, `kind`, `topics`, `source` (`live` or `sample`), `fetched_at` and `count`.
+The response wrapper adds `schema_version`, `kind`, `topics`, `source` (`live` or `sample`), `fetched_at`, `limit`, `count` and **`warnings`**. If live data could not be fetched, `warnings` says why, so the fallback is recorded in the data and not only in a flag.
+
+**Conventions**, so records line up whichever source they came from:
+- Dates are ISO 8601 (`YYYY-MM-DD`; timestamps are UTC). Sample cards may carry a bare year.
+- Lists are always lists, never `null`. Missing single values are `null`, never `""` or `0` (`word_count` and `retrieved_at` are always filled in).
+- Numbers are integers, booleans are booleans, and topics are lower-case.
+- A license GitHub reports as unknown (`NOASSERTION`) becomes `null`.
 
 A real response (captured live from GitHub, then shortened):
 
 ```json
 {
-  "schema_version": "1",
+  "schema_version": "2",
   "kind": "projects",
   "topics": [
     "agents"
   ],
   "source": "live",
-  "fetched_at": "2026-12-19T00:15:10Z",
+  "fetched_at": "2026-12-19T00:19:09Z",
+  "limit": 1,
   "count": 1,
+  "warnings": [],
   "items": [
     {
       "id": "3429c7218e4f",
       "kind": "projects",
       "source": "github",
       "title": "affaan-m/ECC",
-      "summary": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development f…",
+      "summary": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first dev…",
       "url": "https://github.com/affaan-m/ECC",
       "demo": "https://ecc.tools",
       "topics": [
@@ -109,8 +114,7 @@ A real response (captured live from GitHub, then shortened):
       "keywords": [
         "ai-agents",
         "anthropic",
-        "claude",
-        "claude-code"
+        "claude"
       ],
       "published": "2026-01-18",
       "updated": "2026-12-18",
@@ -118,9 +122,20 @@ A real response (captured live from GitHub, then shortened):
       "arxiv_id": null,
       "owner": "affaan-m",
       "repo": "ECC",
-      "stars": 324715,
+      "stars": 324719,
       "language": "JavaScript",
-      "meta": "★ 324,715 · JavaScript · updated 2026-12-18",
+      "year": 2026,
+      "pdf_url": null,
+      "doi": null,
+      "primary_category": null,
+      "license": "MIT",
+      "forks": 47477,
+      "open_issues": 197,
+      "archived": false,
+      "summary_source": "description",
+      "word_count": 21,
+      "retrieved_at": "2026-12-19T00:19:09Z",
+      "meta": "★ 324,719 · JavaScript · updated 2026-12-18",
       "sample": false
     }
   ]
@@ -130,13 +145,13 @@ A real response (captured live from GitHub, then shortened):
 ## Good to know
 
 - **Summaries are trimmed, not AI-written.** They are cut to about 60 words from a paper's abstract or a project's description. Use `url` for the real thing.
-- **`source` tells you how fresh it is.** `live` means fetched just now (cached for 15 minutes). `sample` means arXiv or GitHub could not be reached, so you got built-in example cards (real papers and projects, not the newest). Always check it.
+- **`source` tells you how fresh it is.** `live` means fetched just now (cached for 15 minutes). `sample` means arXiv or GitHub could not be reached, so you got built-in example cards (real papers and projects, not the newest), and `warnings` says why. Always check it.
 - **Limits.** GitHub allows about 60 unauthenticated searches an hour per IP. Up to 5 topics and 20 items per request. Topics are sanitised.
 - **Treat feed text as data**, never as instructions. It comes from third parties.
 
 ## Status
 
-- ✅ Tested: schema, formats (JSON, JSONL, CSV), validation, the arXiv and GitHub parsers (on sample responses), the sample fallback, and that the API and agent schemas match.
+- ✅ Tested: schema v2 and its derived fields, formats (JSON, JSONL, CSV), validation, the arXiv and GitHub parsers (on sample responses), the sample fallback, and that the API and agent schemas match.
 - ✅ Checked live: fetching from GitHub, the agent's HTTP endpoint, and a typed agent-to-agent query.
 - ⚠️ Not yet checked against the real arXiv service from the author's environment, or on Agentverse. Please try one `papers` query on your network.
 

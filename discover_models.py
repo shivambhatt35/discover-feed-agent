@@ -31,6 +31,17 @@ class FeedItem(Model):
     repo: Optional[str] = None
     stars: Optional[int] = None
     language: Optional[str] = None
+    year: Optional[int] = None
+    pdf_url: Optional[str] = None
+    doi: Optional[str] = None
+    primary_category: Optional[str] = None
+    license: Optional[str] = None
+    forks: Optional[int] = None
+    open_issues: Optional[int] = None
+    archived: Optional[bool] = None
+    summary_source: str = "abstract"
+    word_count: int = 0
+    retrieved_at: str = ""
     meta: str = ""
     sample: bool = False
 
@@ -42,10 +53,12 @@ class FeedRequest(Model):
 
 
 class FeedResponse(Model):
-    schema_version: str = "1"
+    schema_version: str = "2"
     kind: str
     topics: list[str]
     source: str
     fetched_at: str
+    limit: int
     count: int
+    warnings: list[str] = []
     items: list[FeedItem]

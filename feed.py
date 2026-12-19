@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Optional
 from pydantic import BaseModel as _Base   # discover_models.py mirrors these models for uAgents (older pydantic)
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 
 
 class FeedItem(_Base):
@@ -33,6 +33,17 @@ class FeedItem(_Base):
     repo: Optional[str] = None         # projects
     stars: Optional[int] = None        # projects
     language: Optional[str] = None     # projects
+    year: Optional[int] = None         # from `published`, handy for sorting and filtering
+    pdf_url: Optional[str] = None      # papers
+    doi: Optional[str] = None          # papers, when the authors registered one
+    primary_category: Optional[str] = None  # papers, e.g. "cs.RO"
+    license: Optional[str] = None      # projects, SPDX id such as "MIT"
+    forks: Optional[int] = None        # projects
+    open_issues: Optional[int] = None  # projects
+    archived: Optional[bool] = None    # projects
+    summary_source: str = "abstract"   # "abstract" | "description" | "curated": where `summary` was trimmed from
+    word_count: int = 0                # words in `summary`
+    retrieved_at: str = ""             # UTC ISO 8601: when this record was built
     meta: str = ""                     # human-readable one-liner shown on cards
     sample: bool = False
 
@@ -49,7 +60,9 @@ class FeedResponse(_Base):
     topics: list[str]
     source: str                        # "live" | "sample"
     fetched_at: str                    # UTC, ISO 8601
+    limit: int                         # the (capped) number of items asked for
     count: int
+    warnings: list[str] = []           # e.g. why sample cards were returned instead of live data
     items: list[FeedItem]
 
 KINDS = ("papers", "projects")
@@ -67,6 +80,7 @@ TOPICS = {
 TTL = 900  # seconds a live result is cached
 _cache = {}
 ATOM = "{http://www.w3.org/2005/Atom}"
+ARXIV = "{http://arxiv.org/schemas/atom}"
 
 
 def clean_topic(t):
@@ -127,6 +141,9 @@ def parse_arxiv(xml_bytes):
                       "published": published, "updated": (e.findtext(ATOM + "updated", "") or "")[:10] or None,
                       "authors": authors, "arxiv_id": m.group(1) if m else None,
                       "keywords": [c.get("term") for c in e.findall(ATOM + "category") if c.get("term")],
+                      "primary_category": (e.find(ARXIV + "primary_category").get("term") if e.find(ARXIV + "primary_category") is not None else None),
+                      "doi": e.findtext(ARXIV + "doi") or None,
+                      "pdf_url": next((l.get("href") for l in e.findall(ATOM + "link") if l.get("title") == "pdf" or l.get("type") == "application/pdf"), None),
                       "meta": f"{who} · {published or ''}".strip(" ·")})
     return items
 
@@ -143,15 +160,20 @@ def parse_github(data):
                       "demo": demo if demo.startswith(("http://", "https://")) else None,
                       "published": (r.get("created_at") or "")[:10] or None, "updated": (r.get("pushed_at") or "")[:10] or None,
                       "owner": owner, "repo": repo, "stars": stars, "language": r.get("language"),
+                      "forks": r.get("forks_count"), "open_issues": r.get("open_issues_count"), "archived": r.get("archived"),
+                      "license": ((r.get("license") or {}).get("spdx_id") if (r.get("license") or {}).get("spdx_id") not in (None, "NOASSERTION") else None),
                       "keywords": list(r.get("topics") or []), "meta": " · ".join(bits)})
     return items
 
 
-def normalise(item, kind, source, topics):
+def normalise(item, kind, source, topics, retrieved_at=None):
     """Coerce any item dict (live or sample) into the fixed FeedItem shape."""
     d = {k: v for k, v in item.items() if k in FeedItem.model_fields}
     d.setdefault("kind", kind); d.setdefault("source", source)
     d.setdefault("id", _id(d["url"])); d["topics"] = d.get("topics") or list(topics)
+    d["summary_source"] = {"arxiv": "abstract", "github": "description"}.get(source, "curated")
+    d["word_count"] = len(d["summary"].split())
+    d["retrieved_at"] = retrieved_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if source == "sample":
         d["sample"] = True
         if d["kind"] == "papers":
@@ -160,6 +182,7 @@ def normalise(item, kind, source, topics):
             d.setdefault("published", item.get("meta", "").split(" · ")[-1] or None)
         else:
             d["owner"], _, d["repo"] = d["title"].partition("/")
+    d["year"] = int(d["published"][:4]) if d.get("published") and d["published"][:4].isdigit() else None
     return FeedItem(**d).model_dump()
 
 
@@ -198,10 +221,10 @@ def interleave(lists, limit):
 
 
 def get_feed(kind="papers", topics=("ai",), limit=8):
-    """Return {"kind","topics","source","items"}. source is "live" or "sample"."""
+    """Return a FeedResponse as a dict. `source` is "live" or "sample"; `warnings` says why if it is "sample"."""
     topics = clean_topics(topics)
     per = max(2, -(-limit // len(topics)))
-    lists, live = [], True
+    lists, warnings = [], []
     for t in topics:
         hit = _cache.get((kind, t))
         if hit and time.time() - hit[0] < TTL:
@@ -209,21 +232,24 @@ def get_feed(kind="papers", topics=("ai",), limit=8):
         try:
             items = fetch_live(kind, t, per)
             if not items:
-                raise ValueError("empty")
+                raise ValueError("no results")
             _cache[(kind, t)] = (time.time(), items)
             lists.append(items)
-        except Exception:
-            live = False
+        except Exception as e:
+            origin = "arXiv" if kind == "papers" else "GitHub"
+            warnings.append(f"Live {origin} fetch failed for topic '{t}' ({type(e).__name__}); returned built-in sample cards instead.")
             break
-    source = "live" if live else "sample"
+    live = not warnings
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     raw = interleave(lists, limit) if live else sample_items(kind, topics, limit)
-    items = [normalise(i, kind, "sample" if not live else i.get("source", "live"), topics) for i in raw]
-    return FeedResponse(kind=kind, topics=topics, source=source, count=len(items), items=items,
-                        fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")).model_dump()
+    items = [normalise(i, kind, i.get("source", "live") if live else "sample", topics, now) for i in raw]
+    return FeedResponse(kind=kind, topics=topics, source="live" if live else "sample", fetched_at=now, limit=limit,
+                        count=len(items), warnings=warnings, items=items).model_dump()
 
 
-COLUMNS = ["id", "kind", "source", "title", "summary", "url", "demo", "topics", "keywords", "published", "updated",
-           "authors", "arxiv_id", "owner", "repo", "stars", "language"]
+COLUMNS = ["id", "kind", "source", "title", "summary", "url", "pdf_url", "demo", "topics", "keywords", "published", "updated", "year",
+           "authors", "arxiv_id", "doi", "primary_category", "owner", "repo", "stars", "forks", "open_issues", "language", "license",
+           "archived", "summary_source", "word_count", "retrieved_at"]
 
 
 def to_csv(feed):
