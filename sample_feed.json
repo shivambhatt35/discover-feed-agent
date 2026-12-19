@@ -1,0 +1,498 @@
+[
+ {
+  "id": "32b9d4c781c8",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Attention Is All You Need",
+  "summary": "Introduces the Transformer, a model built entirely on attention instead of recurrence or convolution. It trained faster than earlier sequence models, set new translation results, and became the foundation of most modern language models.",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "demo": null,
+  "topics": [
+   "ai",
+   "machine-learning"
+  ],
+  "keywords": [],
+  "published": "2017",
+  "updated": null,
+  "authors": [
+   "Vaswani et al."
+  ],
+  "arxiv_id": "1706.03762",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Vaswani et al. · 2017",
+  "sample": true
+ },
+ {
+  "id": "565ec6c03a4a",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Deep Residual Learning for Image Recognition",
+  "summary": "Shows that adding shortcut connections lets very deep neural networks train reliably. The resulting residual networks won the 2015 ImageNet challenge and the idea is now standard in vision and beyond.",
+  "url": "https://arxiv.org/abs/1512.03385",
+  "demo": null,
+  "topics": [
+   "ai",
+   "machine-learning"
+  ],
+  "keywords": [],
+  "published": "2015",
+  "updated": null,
+  "authors": [
+   "He et al."
+  ],
+  "arxiv_id": "1512.03385",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "He et al. · 2015",
+  "sample": true
+ },
+ {
+  "id": "a612902a88ee",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Proximal Policy Optimization Algorithms",
+  "summary": "A reinforcement learning method that improves a policy in small, safe steps. It is simple to implement, performs well across many tasks, and is widely used to train game-playing and robot-control agents.",
+  "url": "https://arxiv.org/abs/1707.06347",
+  "demo": null,
+  "topics": [
+   "machine-learning",
+   "robotics",
+   "agents"
+  ],
+  "keywords": [],
+  "published": "2017",
+  "updated": null,
+  "authors": [
+   "Schulman et al."
+  ],
+  "arxiv_id": "1707.06347",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Schulman et al. · 2017",
+  "sample": true
+ },
+ {
+  "id": "0c24b3ba1b2c",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+  "summary": "Trains a robot policy in simulation while randomly varying physical properties such as mass and friction, so the learned behaviour still works on a real robot arm without extra real-world training.",
+  "url": "https://arxiv.org/abs/1710.06537",
+  "demo": null,
+  "topics": [
+   "robotics"
+  ],
+  "keywords": [],
+  "published": "2017",
+  "updated": null,
+  "authors": [
+   "Peng et al."
+  ],
+  "arxiv_id": "1710.06537",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Peng et al. · 2017",
+  "sample": true
+ },
+ {
+  "id": "268f34a8ccd6",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Explaining and Harnessing Adversarial Examples",
+  "summary": "Explains why tiny, deliberate changes to an input can fool neural networks, argues the cause is their near-linear behaviour, and introduces a fast method to generate such examples and defend against them.",
+  "url": "https://arxiv.org/abs/1412.6572",
+  "demo": null,
+  "topics": [
+   "security",
+   "machine-learning"
+  ],
+  "keywords": [],
+  "published": "2014",
+  "updated": null,
+  "authors": [
+   "Goodfellow et al."
+  ],
+  "arxiv_id": "1412.6572",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Goodfellow et al. · 2014",
+  "sample": true
+ },
+ {
+  "id": "d9b062ebe4ca",
+  "kind": "papers",
+  "source": "sample",
+  "title": "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays",
+  "summary": "A 121-layer convolutional network that detects pneumonia on chest X-rays. The authors report it matching or exceeding practising radiologists on their test set.",
+  "url": "https://arxiv.org/abs/1711.05225",
+  "demo": null,
+  "topics": [
+   "health",
+   "ai"
+  ],
+  "keywords": [],
+  "published": "2017",
+  "updated": null,
+  "authors": [
+   "Rajpurkar et al."
+  ],
+  "arxiv_id": "1711.05225",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Rajpurkar et al. · 2017",
+  "sample": true
+ },
+ {
+  "id": "72a38bb3e491",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Tackling Climate Change with Machine Learning",
+  "summary": "A broad survey of where machine learning can help reduce emissions and adapt to climate change, from electricity systems and transport to buildings, farming and climate prediction.",
+  "url": "https://arxiv.org/abs/1906.05433",
+  "demo": null,
+  "topics": [
+   "climate",
+   "ai"
+  ],
+  "keywords": [],
+  "published": "2019",
+  "updated": null,
+  "authors": [
+   "Rolnick et al."
+  ],
+  "arxiv_id": "1906.05433",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Rolnick et al. · 2019",
+  "sample": true
+ },
+ {
+  "id": "0baffed4a75c",
+  "kind": "papers",
+  "source": "sample",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "summary": "Has a language model alternate between reasoning steps and actions such as searching the web. This improves accuracy on question answering and decision-making tasks and makes the model's steps easier to follow.",
+  "url": "https://arxiv.org/abs/2210.03629",
+  "demo": null,
+  "topics": [
+   "agents",
+   "ai"
+  ],
+  "keywords": [],
+  "published": "2022",
+  "updated": null,
+  "authors": [
+   "Yao et al."
+  ],
+  "arxiv_id": "2210.03629",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Yao et al. · 2022",
+  "sample": true
+ },
+ {
+  "id": "6cdbc9a6ffb1",
+  "kind": "papers",
+  "source": "sample",
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "summary": "Builds software characters that remember events, reflect on them and plan their days. Placed in a small simulated town, they produce believable social behaviour such as organising a party.",
+  "url": "https://arxiv.org/abs/2304.03442",
+  "demo": null,
+  "topics": [
+   "agents",
+   "ai"
+  ],
+  "keywords": [],
+  "published": "2023",
+  "updated": null,
+  "authors": [
+   "Park et al."
+  ],
+  "arxiv_id": "2304.03442",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Park et al. · 2023",
+  "sample": true
+ },
+ {
+  "id": "15af4fee3afe",
+  "kind": "papers",
+  "source": "sample",
+  "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+  "summary": "Presents a large open training dataset assembled from 22 varied sources, including academic papers, code and books, and shows that more diverse data improves language model performance.",
+  "url": "https://arxiv.org/abs/2101.00027",
+  "demo": null,
+  "topics": [
+   "data",
+   "ai"
+  ],
+  "keywords": [],
+  "published": "2020",
+  "updated": null,
+  "authors": [
+   "Gao et al."
+  ],
+  "arxiv_id": "2101.00027",
+  "owner": null,
+  "repo": null,
+  "stars": null,
+  "language": null,
+  "meta": "Gao et al. · 2020",
+  "sample": true
+ },
+ {
+  "id": "2150853287a4",
+  "kind": "projects",
+  "source": "sample",
+  "title": "pytorch/pytorch",
+  "summary": "Tensors and dynamic neural networks in Python with strong GPU acceleration. One of the most widely used deep learning frameworks.",
+  "url": "https://github.com/pytorch/pytorch",
+  "demo": null,
+  "topics": [
+   "ai",
+   "machine-learning"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "pytorch",
+  "repo": "pytorch",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "9a589f3bdb96",
+  "kind": "projects",
+  "source": "sample",
+  "title": "huggingface/transformers",
+  "summary": "Thousands of pretrained models for text, vision and audio, with a simple API to use or fine-tune them. Browse hosted demos on Hugging Face Spaces.",
+  "url": "https://github.com/huggingface/transformers",
+  "demo": "https://huggingface.co/spaces",
+  "topics": [
+   "ai",
+   "machine-learning"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "huggingface",
+  "repo": "transformers",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "9a271c63f4a4",
+  "kind": "projects",
+  "source": "sample",
+  "title": "fetchai/uAgents",
+  "summary": "A lightweight Python framework for building agents that can talk to each other and register on Agentverse. It powers the agents in AgentNet.",
+  "url": "https://github.com/fetchai/uAgents",
+  "demo": null,
+  "topics": [
+   "agents",
+   "ai"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "fetchai",
+  "repo": "uAgents",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "2f4fb6238fa8",
+  "kind": "projects",
+  "source": "sample",
+  "title": "langchain-ai/langchain",
+  "summary": "A toolkit for building applications and agents powered by language models, with integrations for tools, data sources and memory.",
+  "url": "https://github.com/langchain-ai/langchain",
+  "demo": null,
+  "topics": [
+   "agents",
+   "ai"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "langchain-ai",
+  "repo": "langchain",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "feb7d70c5ae0",
+  "kind": "projects",
+  "source": "sample",
+  "title": "ros2/ros2",
+  "summary": "The Robot Operating System 2 meta-repository: middleware, tools and libraries used to build robot software.",
+  "url": "https://github.com/ros2/ros2",
+  "demo": null,
+  "topics": [
+   "robotics"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "ros2",
+  "repo": "ros2",
+  "stars": null,
+  "language": null,
+  "meta": "C++ · sample",
+  "sample": true
+ },
+ {
+  "id": "617e612637ad",
+  "kind": "projects",
+  "source": "sample",
+  "title": "moveit/moveit2",
+  "summary": "Motion planning for robot arms on ROS 2, covering manipulation, kinematics, collision checking and trajectory execution.",
+  "url": "https://github.com/moveit/moveit2",
+  "demo": null,
+  "topics": [
+   "robotics"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "moveit",
+  "repo": "moveit2",
+  "stars": null,
+  "language": null,
+  "meta": "C++ · sample",
+  "sample": true
+ },
+ {
+  "id": "fa689022c9e4",
+  "kind": "projects",
+  "source": "sample",
+  "title": "OWASP/CheatSheetSeries",
+  "summary": "Concise, practical security guidance for developers, covering topics such as authentication, input validation and secrets management.",
+  "url": "https://github.com/OWASP/CheatSheetSeries",
+  "demo": null,
+  "topics": [
+   "security"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "OWASP",
+  "repo": "CheatSheetSeries",
+  "stars": null,
+  "language": null,
+  "meta": "Markdown · sample",
+  "sample": true
+ },
+ {
+  "id": "d5118eba6654",
+  "kind": "projects",
+  "source": "sample",
+  "title": "Project-MONAI/MONAI",
+  "summary": "An open-source framework for deep learning in healthcare imaging, built on PyTorch, with tools for training and evaluating medical models.",
+  "url": "https://github.com/Project-MONAI/MONAI",
+  "demo": null,
+  "topics": [
+   "health",
+   "ai"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "Project-MONAI",
+  "repo": "MONAI",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "80c37ff58f78",
+  "kind": "projects",
+  "source": "sample",
+  "title": "scikit-learn/scikit-learn",
+  "summary": "Simple, well-documented machine learning in Python: classification, regression, clustering and tools for preparing and evaluating data.",
+  "url": "https://github.com/scikit-learn/scikit-learn",
+  "demo": null,
+  "topics": [
+   "machine-learning",
+   "data"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "scikit-learn",
+  "repo": "scikit-learn",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ },
+ {
+  "id": "245afaedf718",
+  "kind": "projects",
+  "source": "sample",
+  "title": "pandas-dev/pandas",
+  "summary": "Fast, flexible data structures for working with tables and time series in Python. A core tool for data analysis.",
+  "url": "https://github.com/pandas-dev/pandas",
+  "demo": null,
+  "topics": [
+   "data"
+  ],
+  "keywords": [],
+  "published": null,
+  "updated": null,
+  "authors": [],
+  "arxiv_id": null,
+  "owner": "pandas-dev",
+  "repo": "pandas",
+  "stars": null,
+  "language": null,
+  "meta": "Python · sample",
+  "sample": true
+ }
+]
